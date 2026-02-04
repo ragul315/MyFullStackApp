@@ -1,4 +1,3 @@
-
 @page "/manager"
 @using MyFullStackApp.Services
 @using MyFullStackApp.Models
@@ -10,155 +9,187 @@
 @inject IJSRuntime JS
 
 @* Manager Navbar *@
-<nav class="border-b-8 border-black bg-white">
-    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
-        <h1 class="text-3xl font-black">MANAGER DASHBOARD</h1>
-        <div class="flex items-center gap-4">
-            <AuthorizeView>
-                <Authorized>
-                    <span class="font-mono font-bold">@context.User.Identity?.Name</span>
-                </Authorized>
-            </AuthorizeView>
-            <button @onclick="Logout" class="inline-flex items-center justify-center whitespace-nowrap ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-4 py-2 border-4 border-black rounded-none font-black uppercase hover:bg-black hover:text-white transition-colors bg-background hover:bg-accent hover:text-accent-foreground">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out size-4 mr-2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
-                Logout
-            </button>
+<nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+            <div class="flex items-center gap-2">
+                <div class="bg-indigo-600 rounded-lg p-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield text-white"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                </div>
+                <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">
+                    NovaLoan Manager
+                </span>
+            </div>
+            <div class="flex items-center gap-4">
+                <AuthorizeView>
+                    <Authorized>
+                        <span class="text-sm font-medium text-slate-600">@context.User.Identity?.Name</span>
+                    </Authorized>
+                </AuthorizeView>
+                <button @onclick="Logout" class="inline-flex items-center justify-center px-4 py-2 border border-slate-200 shadow-sm text-sm font-medium rounded-lg text-slate-700 bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out mr-2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                    Logout
+                </button>
+            </div>
         </div>
     </div>
 </nav>
 
-<div class="container mx-auto px-4 py-8 bg-white min-h-screen">
-    @* Statistics *@
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <div class="border-8 border-black p-6">
-            <h3 class="text-lg font-black uppercase mb-2">Total Applications</h3>
-            <p class="text-5xl font-black">@Applications.Count</p>
+<div class="min-h-screen bg-slate-50 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        @* Statistics *@
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Total Applications</p>
+                <p class="mt-2 text-3xl font-bold text-slate-900">@Applications.Count</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                <p class="text-sm font-medium text-amber-600">Pending Review</p>
+                <p class="mt-2 text-3xl font-bold text-slate-900">@Applications.Count(a => a.Status == "Pending")</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                <p class="text-sm font-medium text-green-600">Approved</p>
+                <p class="mt-2 text-3xl font-bold text-slate-900">@Applications.Count(a => a.Status == "Approved")</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                <p class="text-sm font-medium text-red-600">Rejected</p>
+                <p class="mt-2 text-3xl font-bold text-slate-900">@Applications.Count(a => a.Status == "Rejected")</p>
+            </div>
         </div>
-        <div class="border-8 border-black p-6 bg-yellow-100">
-            <h3 class="text-lg font-black uppercase mb-2">Pending</h3>
-            <p class="text-5xl font-black">@Applications.Count(a => a.Status == "Pending")</p>
-        </div>
-        <div class="border-8 border-black p-6 bg-green-300">
-            <h3 class="text-lg font-black uppercase mb-2">Approved</h3>
-            <p class="text-5xl font-black">@Applications.Count(a => a.Status == "Approved")</p>
-        </div>
-        <div class="border-8 border-black p-6 bg-red-300">
-            <h3 class="text-lg font-black uppercase mb-2">Rejected</h3>
-            <p class="text-5xl font-black">@Applications.Count(a => a.Status == "Rejected")</p>
-        </div>
-    </div>
 
-    @* Filter Buttons *@
-    <div class="flex gap-4 mb-6">
-        @foreach (var status in new[] { "All", "Pending", "In Progress", "Approved", "Rejected" })
-        {
-            <button
-                @onclick="() => FilterStatus = status"
-                class="inline-flex items-center justify-center whitespace-nowrap ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-12 px-6 font-black uppercase border-4 border-black rounded-none @(FilterStatus == status ? "bg-black text-white" : "bg-white text-black hover:bg-gray-100")">
-                @status
-            </button>
-        }
-    </div>
+        @* Filter Buttons *@
+        <div class="flex gap-2 p-1 bg-white rounded-xl border border-slate-200 shadow-sm w-fit">
+            @foreach (var status in new[] { "All", "Pending", "In Progress", "Approved", "Rejected" })
+            {
+                <button
+                    @onclick="() => FilterStatus = status"
+                    class="px-4 py-2 rounded-lg text-sm font-medium transition-colors @(FilterStatus == status ? "bg-indigo-50 text-indigo-700" : "text-slate-600 hover:text-slate-900 hover:bg-slate-50")">
+                    @status
+                </button>
+            }
+        </div>
 
-    @* Applications Table *@
-    <div class="border-8 border-black">
-        <div class="overflow-x-auto">
-            <table class="w-full">
-                <thead>
-                    <tr class="border-b-4 border-black bg-black text-white">
-                        <th class="text-left p-4 font-black uppercase">ID</th>
-                        <th class="text-left p-4 font-black uppercase">Customer</th>
-                        <th class="text-left p-4 font-black uppercase">Email</th>
-                        <th class="text-left p-4 font-black uppercase">Loan Type</th>
-                        <th class="text-left p-4 font-black uppercase">Amount</th>
-                        <th class="text-left p-4 font-black uppercase">Tenure</th>
-                        <th class="text-left p-4 font-black uppercase">Applied Date</th>
-                        <th class="text-left p-4 font-black uppercase">Status</th>
-                        <th class="text-left p-4 font-black uppercase">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var app in FilteredApplications)
-                    {
-                        <tr class="border-b-4 border-black last:border-0">
-                            <td class="p-4 font-mono font-bold">@app.Id</td>
-                            <td class="p-4 font-mono font-bold">@app.UserName</td>
-                            <td class="p-4 font-mono">@app.UserEmail</td>
-                            <td class="p-4 font-mono font-bold">@app.LoanType</td>
-                            <td class="p-4 font-mono font-bold">₹@app.Amount.ToString("N0")</td>
-                            <td class="p-4 font-mono">@(app.Tenure)M</td>
-                            <td class="p-4 font-mono">@app.AppliedDate.ToShortDateString()</td>
-                            <td class="p-4">
-                                <span class="inline-block px-3 py-1 border-4 border-black font-black text-xs @GetStatusColor(app.Status)">
-                                    @app.Status.ToUpper()
-                                </span>
-                            </td>
-                            <td class="p-4">
-                                <div class="flex gap-2">
-                                    <button @onclick="() => ViewDocuments(app)" class="inline-flex items-center justify-center whitespace-nowrap ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-3 border-4 border-black rounded-none bg-white hover:bg-gray-100" title="View Documents">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye size-4"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-                                    </button>
-                                    @if (app.Status == "Pending")
-                                    {
-                                        <button @onclick="() => HandleApprove(app.Id)" class="inline-flex items-center justify-center whitespace-nowrap ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-3 border-4 border-black rounded-none bg-green-300 hover:bg-green-400" title="Approve">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle size-4"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-                                        </button>
-                                        <button @onclick="() => OpenRejectDialog(app)" class="inline-flex items-center justify-center whitespace-nowrap ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-3 border-4 border-black rounded-none bg-red-300 hover:bg-red-400" title="Reject">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-circle size-4"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
-                                        </button>
-                                    }
-                                </div>
-                            </td>
+        @* Applications Table *@
+        <div class="bg-white shadow-sm rounded-xl border border-slate-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">ID</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Customer</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Loan Details</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Amount</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Date</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+                            <th scope="col" class="px-6 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">Actions</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-slate-200">
+                        @foreach (var app in FilteredApplications)
+                        {
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-slate-500">
+                                    @app.Id
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm font-medium text-slate-900">@app.UserName</div>
+                                    <div class="text-sm text-slate-500">@app.UserEmail</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-slate-900">@app.LoanType</div>
+                                    <div class="text-xs text-slate-500">@app.Tenure Months</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-900">
+                                    ₹@app.Amount.ToString("N0")
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                                    @app.AppliedDate.ToShortDateString()
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border @GetStatusColor(app.Status)">
+                                        @app.Status
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <div class="flex justify-end gap-2">
+                                        <button @onclick="() => ViewDocuments(app)" class="text-slate-400 hover:text-indigo-600 transition-colors" title="View Details">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                                        </button>
+                                        @if (app.Status == "Pending")
+                                        {
+                                            <button @onclick="() => HandleApprove(app.Id)" class="text-green-500 hover:text-green-700 transition-colors" title="Approve">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                                            </button>
+                                            <button @onclick="() => OpenRejectDialog(app)" class="text-red-500 hover:text-red-700 transition-colors" title="Reject">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-circle"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
     @* Documents Modal *@
     @if (ShowDocuments && SelectedApplication != null)
     {
-        <div class="fixed inset-0 z-50 flex items-center justify-center">
-            <div class="fixed inset-0 bg-black/50" @onclick='() => ShowDocuments = false'></div>
-            <div class="bg-white z-10 max-w-3xl w-full border-8 border-black rounded-none">
-                <div class="border-b-4 border-black p-6">
-                    <h2 class="text-3xl font-black">APPLICATION DOCUMENTS</h2>
-                    <p class="font-mono text-lg">
-                        @SelectedApplication.UserName - @SelectedApplication.Id
-                    </p>
-                </div>
-                
-                <div class="p-6 space-y-6 max-h-[600px] overflow-y-auto">
-                    @* Content similar to React Dialog *@
-                    <div class="border-4 border-black p-4">
-                        <h3 class="text-xl font-black mb-4">LOAN DETAILS</h3>
-                        <div class="grid grid-cols-2 gap-4 font-mono">
-                            <div><p class="text-sm font-bold">Loan Type:</p><p>@SelectedApplication.LoanType</p></div>
-                            <div><p class="text-sm font-bold">Amount:</p><p>₹@SelectedApplication.Amount.ToString("N0")</p></div>
-                            <div><p class="text-sm font-bold">Purpose:</p><p>@SelectedApplication.Purpose</p></div>
-                             <div><p class="text-sm font-bold">Tenure:</p><p>@SelectedApplication.Tenure months</p></div>
-                             <div>
-                                 <p class="text-sm font-bold">KYC Status:</p>
-                                 <p class="@(SelectedApplication.KycVerified ? "text-green-600 font-bold" : "text-red-600 font-bold")">
-                                    @(SelectedApplication.KycVerified ? "VERIFIED" : "NOT VERIFIED")
-                                 </p>
-                             </div>
+        <div class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+            <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+                <div class="fixed inset-0 bg-slate-500 bg-opacity-75 transition-opacity" @onclick='() => ShowDocuments = false'></div>
+
+                <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+                <div class="inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
+                    <div>
+                        <div class="mt-3 text-center sm:mt-5">
+                            <h3 class="text-lg leading-6 font-medium text-slate-900" id="modal-title">Application Details</h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-slate-500">@SelectedApplication.UserName (@SelectedApplication.Id)</p>
+                            </div>
                         </div>
                     </div>
+                    
+                    <div class="mt-5 space-y-4">
+                        <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                             <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div><p class="text-slate-500">Loan Type</p><p class="font-medium text-slate-900">@SelectedApplication.LoanType</p></div>
+                                <div><p class="text-slate-500">Amount</p><p class="font-medium text-slate-900">₹@SelectedApplication.Amount.ToString("N0")</p></div>
+                                <div class="col-span-2"><p class="text-slate-500">Purpose</p><p class="font-medium text-slate-900">@SelectedApplication.Purpose</p></div>
+                                <div><p class="text-slate-500">Tenure</p><p class="font-medium text-slate-900">@SelectedApplication.Tenure months</p></div>
+                                 <div>
+                                     <p class="text-slate-500">KYC Status</p>
+                                     <p class="font-medium @(SelectedApplication.KycVerified ? "text-green-600" : "text-amber-600")">
+                                        @(SelectedApplication.KycVerified ? "Verified" : "Pending")
+                                     </p>
+                                 </div>
+                            </div>
+                        </div>
 
-                    @* Action Buttons *@
-                    @if (SelectedApplication.Status == "Pending")
-                    {
-                        <div class="flex gap-4">
-                            <button @onclick="async () => { await HandleApprove(SelectedApplication.Id); ShowDocuments = false; }" class="flex-1 h-14 text-lg font-black uppercase border-4 border-black rounded-none bg-green-300 hover:bg-green-400 flex items-center justify-center">
-                                Approve Loan
-                            </button>
-                            <button @onclick="() => { ShowDocuments = false; OpenRejectDialog(SelectedApplication); }" class="flex-1 h-14 text-lg font-black uppercase border-4 border-black rounded-none bg-red-300 hover:bg-red-400 flex items-center justify-center">
-                                Reject Loan
+                        @if (SelectedApplication.Status == "Pending")
+                        {
+                            <div class="grid grid-cols-2 gap-3 mt-5">
+                                <button type="button" @onclick="async () => { await HandleApprove(SelectedApplication.Id); ShowDocuments = false; }" 
+                                    class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-600 text-base font-medium text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 sm:text-sm">
+                                    Approve
+                                </button>
+                                <button type="button" @onclick="() => { ShowDocuments = false; OpenRejectDialog(SelectedApplication); }"
+                                    class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:text-sm">
+                                    Reject
+                                </button>
+                            </div>
+                        }
+                        
+                         <div class="mt-3">
+                            <button type="button" @onclick='() => ShowDocuments = false'
+                                class="w-full inline-flex justify-center rounded-md border border-slate-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:text-sm">
+                                Close
                             </button>
                         </div>
-                    }
+                    </div>
                 </div>
             </div>
         </div>
@@ -167,27 +198,41 @@
     @* Reject Dialog *@
     @if (ShowRejectDialog && SelectedApplication != null)
     {
-        <div class="fixed inset-0 z-50 flex items-center justify-center">
-             <div class="fixed inset-0 bg-black/50" @onclick='() => ShowRejectDialog = false'></div>
-             <div class="bg-white z-10 max-w-lg w-full border-8 border-black rounded-none">
-                 <div class="border-b-4 border-black p-6 bg-red-300">
-                     <h2 class="text-3xl font-black">REJECT APPLICATION</h2>
-                     <p class="font-mono text-lg">Provide reason for rejection</p>
-                 </div>
-                 <div class="p-6">
-                     <div class="mb-6">
-                         <label class="text-lg font-black uppercase mb-3 block">Rejection Reason</label>
-                         <textarea
-                            @bind="RejectionReason"
-                            class="flex min-h-[80px] w-full bg-background px-3 py-2 ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border-4 border-black rounded-none min-h-32 text-lg font-mono"
-                            placeholder="Reason..."></textarea>
-                     </div>
-                     <div class="flex gap-4">
-                         <button @onclick='() => ShowRejectDialog = false' class="flex-1 h-12 font-black uppercase border-4 border-black rounded-none bg-white hover:bg-gray-100 flex items-center justify-center">Cancel</button>
-                         <button @onclick="ConfirmReject" class="flex-1 h-12 font-black uppercase border-4 border-black rounded-none bg-red-300 hover:bg-red-400 flex items-center justify-center">Confirm Rejection</button>
-                     </div>
-                 </div>
-             </div>
+        <div class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+            <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+                <div class="fixed inset-0 bg-slate-500 bg-opacity-75 transition-opacity" @onclick='() => ShowRejectDialog = false'></div>
+
+                <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+                <div class="inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
+                            <svg class="h-6 w-6 text-red-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                            <h3 class="text-lg leading-6 font-medium text-slate-900" id="modal-title">Reject Application</h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-slate-500">Please provide a reason for rejecting this application.</p>
+                                <textarea @bind="RejectionReason"
+                                    class="mt-3 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-slate-300 rounded-md min-h-[100px]"
+                                    placeholder="Reason for rejection..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
+                        <button type="button" @onclick="ConfirmReject"
+                            class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
+                            Confirm Reject
+                        </button>
+                        <button type="button" @onclick='() => ShowRejectDialog = false'
+                            class="mt-3 w-full inline-flex justify-center rounded-md border border-slate-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm:text-sm">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
     }
 </div>
@@ -211,10 +256,11 @@
 
     private string GetStatusColor(string status) => status switch
     {
-        "Approved" => "bg-green-300",
-        "Rejected" => "bg-red-300",
-        "In Progress" => "bg-yellow-300",
-        _ => "bg-gray-200"
+        "Approved" => "bg-green-100 text-green-800 border-green-200",
+        "Rejected" => "bg-red-100 text-red-800 border-red-200",
+        "In Progress" => "bg-blue-100 text-blue-800 border-blue-200",
+        "Pending" => "bg-amber-100 text-amber-800 border-amber-200",
+        _ => "bg-slate-100 text-slate-800 border-slate-200"
     };
 
     private void ViewDocuments(LoanApplication app)

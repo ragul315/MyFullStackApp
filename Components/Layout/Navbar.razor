@@ -6,33 +6,38 @@
 
 <AuthorizeView>
     <Authorized>
-        <nav class="border-b-8 border-black bg-white">
-            <div class="container mx-auto px-4 py-4 flex items-center justify-between">
-                <a href="/dashboard" class="text-3xl font-black no-underline text-black">
-                    LOAN PORTAL
-                </a>
-
-                <div class="flex items-center gap-6">
-                    <NavLink href="dashboard" class="font-mono uppercase text-sm hover:underline font-bold text-black no-underline" Match="NavLinkMatch.All">
-                        Dashboard
-                    </NavLink>
-                    <NavLink href="loan-products" class="font-mono uppercase text-sm hover:underline font-bold text-black no-underline">
-                        Apply Loan
-                    </NavLink>
-                    <NavLink href="kyc" class="font-mono uppercase text-sm hover:underline font-bold text-black no-underline">
-                        KYC
-                    </NavLink>
-                    <NavLink href="profile" class="font-mono uppercase text-sm hover:underline font-bold text-black no-underline">
-                        Profile
-                    </NavLink>
-
-                    <div class="flex items-center gap-3 ml-4 pl-4 border-l-4 border-black">
-                        <div class="flex items-center gap-2">
-                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user size-5"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                            <span class="font-mono text-sm font-bold">@context.User.Identity?.Name</span>
+        <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <a href="/dashboard" class="flex-shrink-0 flex items-center gap-2">
+                           <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                           </div>
+                           <span class="font-bold text-xl tracking-tight text-slate-900">NovaLoan</span>
+                        </a>
+                        <div class="hidden sm:ml-8 sm:flex sm:space-x-8">
+                            <NavLink href="dashboard" class="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 transition-colors" Match="NavLinkMatch.All">
+                                Dashboard
+                            </NavLink>
+                            <NavLink href="loan-products" class="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 transition-colors">
+                                Apply for Loan
+                            </NavLink>
+                            <NavLink href="kyc" class="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 transition-colors">
+                                KYC Verification
+                            </NavLink>
+                            <NavLink href="profile" class="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 transition-colors">
+                                Profile
+                            </NavLink>
                         </div>
-                        <button @onclick="Logout" class="border-4 border-black rounded-none h-10 font-black uppercase hover:bg-black hover:text-white px-4 inline-flex items-center justify-center whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
-                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out size-4 mr-2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="hidden md:flex items-center gap-2 text-sm font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            @context.User.Identity?.Name
+                        </div>
+                        <button @onclick="Logout" class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out mr-2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
                             Logout
                         </button>
                     </div>

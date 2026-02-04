@@ -2,32 +2,44 @@
 @page "/loan-products"
 @inject NavigationManager Nav
 
-<div class="container mx-auto px-4 py-8">
-    <h1 class="text-5xl font-black mb-4">LOAN PRODUCTS</h1>
-    <p class="text-xl font-mono mb-12">Choose the loan type that fits your needs</p>
+<div class="space-y-8">
+    <div class="text-center max-w-2xl mx-auto">
+        <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight sm:text-5xl">Our Loan Products</h1>
+        <p class="mt-4 text-xl text-slate-500">Choose from our wide range of tailored financial solutions designed to meet your specific needs.</p>
+    </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
         @foreach (var loan in LoanTypes)
         {
-            <div class="border-8 border-black p-8">
-                @((MarkupString)loan.Icon)
-                <h2 class="text-3xl font-black mb-3">@loan.Type.ToUpper() LOAN</h2>
-                <p class="text-lg font-mono mb-6">@loan.Description</p>
+            <div class="group bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-lg transition-all duration-300 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    @((MarkupString)loan.Icon)
+                </div>
+                
+                <div class="relative z-10">
+                    <div class="w-14 h-14 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 mb-6 group-hover:scale-110 transition-transform">
+                        @((MarkupString)loan.Icon.Replace("size-16", "size-8"))
+                    </div>
+                    
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">@loan.Type Loan</h2>
+                    <p class="text-slate-500 mb-6">@loan.Description</p>
 
-                <ul class="space-y-2 mb-8">
-                    @foreach (var feature in loan.Features)
-                    {
-                        <li class="font-mono flex items-center gap-2">
-                            <span class="inline-block size-3 bg-black"></span>
-                            @feature
-                        </li>
-                    }
-                </ul>
+                    <div class="space-y-3 mb-8">
+                        @foreach (var feature in loan.Features)
+                        {
+                            <div class="flex items-center gap-3 text-sm text-slate-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check text-indigo-600"><path d="M20 6 9 17l-5-5"/></svg>
+                                @feature
+                            </div>
+                        }
+                    </div>
 
-                <button @onclick='() => Nav.NavigateTo($"/apply-loan/{loan.Type.ToLower()}")'
-                        class="w-full h-14 text-xl font-black uppercase border-4 border-black rounded-none bg-black text-white hover:bg-white hover:text-black transition-colors">
-                    Apply Now
-                </button>
+                    <a href="/apply-loan/@loan.Type.ToLower()"
+                            class="w-full inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all shadow-sm">
+                        Apply Now
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right ml-2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
             </div>
         }
     </div>

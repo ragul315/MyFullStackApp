@@ -1,6 +1,5 @@
 C:\Users\jragu\Documents\C#\MyFullStackApp\bin\Debug\net10.0\appsettings.Development.json
 C:\Users\jragu\Documents\C#\MyFullStackApp\bin\Debug\net10.0\appsettings.json
-C:\Users\jragu\Documents\C#\MyFullStackApp\bin\Debug\net10.0\Manager Dashboard Development\package.json
 C:\Users\jragu\Documents\C#\MyFullStackApp\bin\Debug\net10.0\MyFullStackApp.staticwebassets.runtime.json
 C:\Users\jragu\Documents\C#\MyFullStackApp\bin\Debug\net10.0\MyFullStackApp.staticwebassets.endpoints.json
 C:\Users\jragu\Documents\C#\MyFullStackApp\bin\Debug\net10.0\MyFullStackApp.exe

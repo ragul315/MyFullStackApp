@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MyFullStackApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ea86dd504659f499a75dde532bfef13a88052cff")]
 [assembly: System.Reflection.AssemblyProductAttribute("MyFullStackApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MyFullStackApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
