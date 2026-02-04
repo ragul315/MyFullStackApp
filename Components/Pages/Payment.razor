@@ -1,0 +1,157 @@
+
+@page "/payment/{LoanId}"
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<div class="min-h-screen bg-white">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-5xl font-black mb-8">PAY EMI</h1>
+
+        <div class="max-w-3xl mx-auto">
+            @* Loan Details *@
+            <div class="border-8 border-black p-6 mb-8">
+                <h2 class="text-2xl font-black mb-4">PAYMENT DETAILS</h2>
+                <div class="grid grid-cols-2 gap-4 font-mono">
+                    <div>
+                        <p class="text-sm font-bold">Loan ID:</p>
+                        <p class="text-lg">@LoanId</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold">EMI Amount:</p>
+                        <p class="text-2xl font-black">₹25,000</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold">Due Date:</p>
+                        <p class="text-lg">15 FEB 2026</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold">Outstanding:</p>
+                        <p class="text-lg">₹8,00,000</p>
+                    </div>
+                </div>
+            </div>
+
+            @* Payment Method Selection *@
+            <div class="border-8 border-black p-8">
+                <h2 class="text-3xl font-black mb-6">SELECT PAYMENT METHOD</h2>
+
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <button type="button"
+                            @onclick='() => PaymentMethod = "card"'
+                            class="border-4 border-black p-4 flex flex-col items-center gap-2 @(PaymentMethod == "card" ? "bg-black text-white" : "bg-white hover:bg-gray-100")">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-credit-card size-8"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                        <span class="font-black uppercase">Card</span>
+                    </button>
+
+                    <button type="button"
+                            @onclick='() => PaymentMethod = "upi"'
+                            class="border-4 border-black p-4 flex flex-col items-center gap-2 @(PaymentMethod == "upi" ? "bg-black text-white" : "bg-white hover:bg-gray-100")">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone size-8"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                        <span class="font-black uppercase">UPI</span>
+                    </button>
+                </div>
+
+                <EditForm Model="@this" OnValidSubmit="HandleSubmit" FormName="PaymentForm" class="space-y-6">
+                    @if (PaymentMethod == "card")
+                    {
+                        <div>
+                            <label for="card-number" class="text-lg font-black uppercase mb-2 block">
+                                Card Number
+                            </label>
+                            <InputText
+                                id="card-number"
+                                @bind-Value="CardData.Number"
+                                class="flex w-full bg-background ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed border-4 border-black rounded-none h-14 text-lg font-mono disabled:opacity-50 px-3"
+                                placeholder="1234 5678 9012 3456"
+                                maxlength="19"
+                                required />
+                        </div>
+
+                        <div>
+                            <label for="card-name" class="text-lg font-black uppercase mb-2 block">
+                                Cardholder Name
+                            </label>
+                            <InputText
+                                id="card-name"
+                                @bind-Value="CardData.Name"
+                                class="flex w-full bg-background ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed border-4 border-black rounded-none h-14 text-lg font-mono disabled:opacity-50 px-3"
+                                placeholder="JOHN DOE"
+                                required />
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="expiry" class="text-lg font-black uppercase mb-2 block">
+                                    Expiry
+                                </label>
+                                <InputText
+                                    id="expiry"
+                                    @bind-Value="CardData.Expiry"
+                                    class="flex w-full bg-background ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed border-4 border-black rounded-none h-14 text-lg font-mono disabled:opacity-50 px-3"
+                                    placeholder="MM/YY"
+                                    maxlength="5"
+                                    required />
+                            </div>
+
+                            <div>
+                                <label for="cvv" class="text-lg font-black uppercase mb-2 block">
+                                    CVV
+                                </label>
+                                <InputText
+                                    id="cvv"
+                                    type="password"
+                                    @bind-Value="CardData.CVV"
+                                    class="flex w-full bg-background ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed border-4 border-black rounded-none h-14 text-lg font-mono disabled:opacity-50 px-3"
+                                    placeholder="123"
+                                    maxlength="3"
+                                    required />
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div>
+                            <label for="upi" class="text-lg font-black uppercase mb-2 block">
+                                UPI ID
+                            </label>
+                            <InputText
+                                id="upi"
+                                @bind-Value="UpiId"
+                                class="flex w-full bg-background ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed border-4 border-black rounded-none h-14 text-lg font-mono disabled:opacity-50 px-3"
+                                placeholder="yourname@upi"
+                                required />
+                        </div>
+                    }
+
+                    <button
+                        type="submit"
+                        class="inline-flex items-center justify-center whitespace-nowrap ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 w-full h-14 text-xl font-black uppercase border-4 border-black rounded-none bg-black text-white hover:bg-white hover:text-black transition-colors">
+                        Pay ₹25,000
+                    </button>
+                </EditForm>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string LoanId { get; set; } = "";
+
+    private string PaymentMethod { get; set; } = "card";
+    private string UpiId { get; set; } = "";
+    private CardDetails CardData { get; set; } = new();
+
+    private class CardDetails
+    {
+        public string Number { get; set; } = "";
+        public string Name { get; set; } = "";
+        public string Expiry { get; set; } = "";
+        public string CVV { get; set; } = "";
+    }
+
+    private async Task HandleSubmit()
+    {
+        await JS.InvokeVoidAsync("alert", "Payment processed successfully! EMI has been paid.");
+        Nav.NavigateTo("/dashboard");
+    }
+}

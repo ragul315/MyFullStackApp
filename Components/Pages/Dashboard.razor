@@ -1,0 +1,151 @@
+
+@page "/dashboard"
+@using MyFullStackApp.Services
+@using MyFullStackApp.Models
+@using Microsoft.AspNetCore.Components.Authorization
+@inject MockLoanService LoanService
+@inject NavigationManager Nav
+
+<AuthorizeView>
+    <Authorized>
+        <div class="container mx-auto px-4 py-8">
+            <h1 class="text-5xl font-black mb-8">DASHBOARD</h1>
+
+            @* Stats Grid *@
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="border-8 border-black p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wallet size-8"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                        <h3 class="text-xl font-black uppercase">Active Loans</h3>
+                    </div>
+                    <p class="text-5xl font-black">@ApprovedLoans.Count</p>
+                </div>
+
+                <div class="border-8 border-black p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-indian-rupee size-8"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 10"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
+                        <h3 class="text-xl font-black uppercase">Outstanding</h3>
+                    </div>
+                    <p class="text-4xl font-black">₹@TotalOutstanding.ToString("N0")</p>
+                </div>
+
+                <div class="border-8 border-black p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock size-8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <h3 class="text-xl font-black uppercase">Next EMI</h3>
+                    </div>
+                    <p class="text-3xl font-black">15 FEB 2026</p>
+                </div>
+            </div>
+
+            @* Quick Actions *@
+            <div class="mb-12">
+                <h2 class="text-3xl font-black mb-6">QUICK ACTIONS</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button @onclick='() => Nav.NavigateTo("/loan-products")'
+                            class="inline-flex items-center justify-center whitespace-nowrap ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-20 text-xl font-black uppercase border-4 border-black rounded-none bg-black text-white hover:bg-white hover:text-black transition-colors">
+                        Apply New Loan
+                    </button>
+                    <button @onclick='() => Nav.NavigateTo("/kyc")'
+                            class="inline-flex items-center justify-center whitespace-nowrap ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-20 text-xl font-black uppercase border-4 border-black rounded-none bg-white text-black hover:bg-black hover:text-white transition-colors">
+                        Complete KYC
+                    </button>
+                    <button @onclick="NavigateToPayment"
+                            class="inline-flex items-center justify-center whitespace-nowrap ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-20 text-xl font-black uppercase border-4 border-black rounded-none bg-white text-black hover:bg-black hover:text-white transition-colors">
+                        Pay EMI
+                    </button>
+                </div>
+            </div>
+
+            @* Applied Loan Status *@
+            <div>
+                <h2 class="text-3xl font-black mb-6">APPLIED LOAN STATUS</h2>
+                <div class="border-8 border-black overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b-4 border-black bg-black text-white">
+                                <th class="text-left p-4 font-black uppercase">Loan ID</th>
+                                <th class="text-left p-4 font-black uppercase">Type</th>
+                                <th class="text-left p-4 font-black uppercase">Amount</th>
+                                <th class="text-left p-4 font-black uppercase">Applied Date</th>
+                                <th class="text-left p-4 font-black uppercase">Status</th>
+                                <th class="text-left p-4 font-black uppercase">Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var app in UserApplications)
+                            {
+                                <tr class="border-b-4 border-black last:border-0">
+                                    <td class="p-4 font-mono font-bold">@app.Id</td>
+                                    <td class="p-4 font-mono font-bold">@app.LoanType</td>
+                                    <td class="p-4 font-mono font-bold">₹@app.Amount.ToString("N0")</td>
+                                    <td class="p-4 font-mono font-bold">@app.AppliedDate.ToShortDateString()</td>
+                                    <td class="p-4">
+                                        <span class="inline-block px-4 py-1 border-4 border-black font-black text-sm @GetStatusColor(app.Status)">
+                                            @app.Status.ToUpper()
+                                        </span>
+                                    </td>
+                                    <td class="p-4 font-mono text-sm">
+                                        @if (app.Status == "Rejected" && !string.IsNullOrEmpty(app.RejectionReason))
+                                        {
+                                            <span class="text-red-600 font-bold">@app.RejectionReason</span>
+                                        }
+                                        else
+                                        {
+                                            @("-")
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </Authorized>
+    <NotAuthorized>
+        @{ Nav.NavigateTo("/login"); }
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthStateTask { get; set; } = default!;
+
+    private List<LoanApplication> UserApplications { get; set; } = new();
+    private List<LoanApplication> ApprovedLoans { get; set; } = new();
+    private decimal TotalOutstanding { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateTask;
+        var user = authState.User;
+
+        if (user.Identity?.IsAuthenticated ?? false)
+        {
+            var email = user.FindFirst(c => c.Type == System.Security.Claims.ClaimTypes.Email)?.Value;
+            if (!string.IsNullOrEmpty(email))
+            {
+                UserApplications = LoanService.GetLoansByUser(email);
+                ApprovedLoans = UserApplications.Where(app => app.Status == "Approved").ToList();
+                TotalOutstanding = ApprovedLoans.Sum(loan => loan.Amount);
+            }
+        }
+    }
+
+    private void NavigateToPayment()
+    {
+        if (ApprovedLoans.Any())
+        {
+            Nav.NavigateTo($"/payment/{ApprovedLoans.First().Id}");
+        }
+    }
+
+    private string GetStatusColor(string status) => status switch
+    {
+        "Approved" => "bg-green-300",
+        "Rejected" => "bg-red-300",
+        "In Progress" => "bg-yellow-300",
+        _ => "bg-gray-200"
+    };
+}

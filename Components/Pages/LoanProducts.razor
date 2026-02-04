@@ -1,0 +1,76 @@
+
+@page "/loan-products"
+@inject NavigationManager Nav
+
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-5xl font-black mb-4">LOAN PRODUCTS</h1>
+    <p class="text-xl font-mono mb-12">Choose the loan type that fits your needs</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        @foreach (var loan in LoanTypes)
+        {
+            <div class="border-8 border-black p-8">
+                @((MarkupString)loan.Icon)
+                <h2 class="text-3xl font-black mb-3">@loan.Type.ToUpper() LOAN</h2>
+                <p class="text-lg font-mono mb-6">@loan.Description</p>
+
+                <ul class="space-y-2 mb-8">
+                    @foreach (var feature in loan.Features)
+                    {
+                        <li class="font-mono flex items-center gap-2">
+                            <span class="inline-block size-3 bg-black"></span>
+                            @feature
+                        </li>
+                    }
+                </ul>
+
+                <button @onclick='() => Nav.NavigateTo($"/apply-loan/{loan.Type.ToLower()}")'
+                        class="w-full h-14 text-xl font-black uppercase border-4 border-black rounded-none bg-black text-white hover:bg-white hover:text-black transition-colors">
+                    Apply Now
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private class LoanTypeInfo
+    {
+        public string Type { get; set; } = "";
+        public string Icon { get; set; } = "";
+        public string Description { get; set; } = "";
+        public string[] Features { get; set; } = Array.Empty<string>();
+    }
+
+    private List<LoanTypeInfo> LoanTypes = new()
+    {
+        new LoanTypeInfo
+        {
+            Type = "Personal",
+            Icon = "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-wallet size-16 mb-4'><path d='M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1'/><path d='M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4'/></svg>",
+            Description = "Quick loans for personal needs",
+            Features = new[] { "Up to ₹20 Lakhs", "12-60 Months", "Minimal Documentation" }
+        },
+        new LoanTypeInfo
+        {
+            Type = "Vehicle",
+            Icon = "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-car size-16 mb-4'><path d='M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12a2 2 0 0 0 2 2h3'/><circle cx='7' cy='17' r='2'/><circle cx='17' cy='17' r='2'/></svg>",
+            Description = "Finance your dream vehicle",
+            Features = new[] { "Up to ₹50 Lakhs", "12-84 Months", "Low Interest Rates" }
+        },
+        new LoanTypeInfo
+        {
+            Type = "Consumer",
+            Icon = "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-shopping-cart size-16 mb-4'><circle cx='8' cy='21' r='1'/><circle cx='19' cy='21' r='1'/><path d='M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'/></svg>",
+            Description = "Easy purchase financing",
+            Features = new[] { "Up to ₹10 Lakhs", "6-36 Months", "Instant Approval" }
+        },
+        new LoanTypeInfo
+        {
+            Type = "Education",
+            Icon = "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-graduation-cap size-16 mb-4'><path d='M22 10v6M2 10l10-5 10 5-10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/></svg>",
+            Description = "Invest in your education",
+            Features = new[] { "Up to ₹50 Lakhs", "60-180 Months", "Flexible Repayment" }
+        }
+    };
+}

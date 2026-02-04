@@ -1,0 +1,137 @@
+
+@page "/signup"
+@using MyFullStackApp.Auth
+@inject SimpleAuthStateProvider AuthService
+@inject NavigationManager Nav
+
+<div class="min-h-screen bg-white flex items-center justify-center p-4">
+    <div class="w-full max-w-md border-8 border-black p-8">
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-black mb-2">LOAN PORTAL</h1>
+            <p class="text-xl font-mono uppercase tracking-wider">Create Account</p>
+        </div>
+
+        <EditForm Model="@this" OnValidSubmit="HandleSignup" FormName="SignupForm" class="space-y-6">
+            <div>
+                <label for="name" class="text-lg font-black uppercase mb-2 block">
+                    Full Name
+                </label>
+                <div class="relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user absolute left-4 top-1/2 -translate-y-1/2 size-5"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <InputText
+                        id="name"
+                        type="text"
+                        @bind-Value="Name"
+                        class="flex w-full bg-background ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border-4 border-black rounded-none h-14 pl-12 text-lg font-mono"
+                        placeholder="John Doe"
+                        required />
+                </div>
+            </div>
+
+            <div>
+                <label for="email" class="text-lg font-black uppercase mb-2 block">
+                    Email Address
+                </label>
+                <div class="relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail absolute left-4 top-1/2 -translate-y-1/2 size-5"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <InputText
+                        id="email"
+                        type="email"
+                        @bind-Value="Email"
+                        class="flex w-full bg-background ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border-4 border-black rounded-none h-14 pl-12 text-lg font-mono"
+                        placeholder="user@example.com"
+                        required />
+                </div>
+            </div>
+
+            <div>
+                <label for="password" class="text-lg font-black uppercase mb-2 block">
+                    Password
+                </label>
+                <div class="relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock-keyhole absolute left-4 top-1/2 -translate-y-1/2 size-5"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+                    <InputText
+                        id="password"
+                        type="password"
+                        @bind-Value="Password"
+                        class="flex w-full bg-background ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border-4 border-black rounded-none h-14 pl-12 text-lg font-mono"
+                        placeholder="••••••••"
+                        required />
+                </div>
+            </div>
+
+             <div>
+                <label for="confirmPassword" class="text-lg font-black uppercase mb-2 block">
+                    Confirm Password
+                </label>
+                <div class="relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock-keyhole absolute left-4 top-1/2 -translate-y-1/2 size-5"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+                    <InputText
+                        id="confirmPassword"
+                        type="password"
+                        @bind-Value="ConfirmPassword"
+                        class="flex w-full bg-background ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border-4 border-black rounded-none h-14 pl-12 text-lg font-mono"
+                        placeholder="••••••••"
+                        required />
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Error))
+            {
+                <div class="border-4 border-black bg-red-100 p-4">
+                    <p class="font-mono text-sm">@Error</p>
+                </div>
+            }
+
+            <button
+                type="submit"
+                class="inline-flex items-center justify-center whitespace-nowrap ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 w-full h-14 text-xl font-black uppercase border-4 border-black rounded-none bg-black text-white hover:bg-white hover:text-black transition-all">
+                Sign Up
+            </button>
+        </EditForm>
+
+        <div class="mt-6 text-center">
+            <p class="font-mono">
+                Already have an account?
+                <a href="/login" class="font-black underline">
+                    LOGIN
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string Name { get; set; } = "";
+    private string Email { get; set; } = "";
+    private string Password { get; set; } = "";
+    private string ConfirmPassword { get; set; } = "";
+    private string Error { get; set; } = "";
+
+    private void HandleSignup()
+    {
+        Error = "";
+        
+        if (Password != ConfirmPassword)
+        {
+            Error = "Passwords do not match";
+            return;
+        }
+
+        if (Password.Length < 6)
+        {
+            Error = "Password must be at least 6 characters";
+            return;
+        }
+
+        if (!string.IsNullOrEmpty(Email) && !string.IsNullOrEmpty(Name))
+        {
+             AuthService.Login(Email, Name, "customer");
+             Nav.NavigateTo("/dashboard");
+        }
+        else
+        {
+            Error = "Signup failed. Please try again.";
+        }
+    }
+}

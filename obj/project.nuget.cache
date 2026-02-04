@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "9IbI95ZEcQ4=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\jragu\\Documents\\C#\\MyFullStackApp\\MyFullStackApp.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\jragu\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.2\\microsoft.aspnetcore.app.internal.assets.10.0.2.nupkg.sha512"
+  ],
+  "logs": []
+}

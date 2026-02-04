@@ -1,0 +1,127 @@
+
+@page "/kyc"
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<div class="min-h-screen bg-white">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-5xl font-black mb-8">KYC VERIFICATION</h1>
+        
+        <div class="max-w-3xl mx-auto border-8 border-black p-8">
+            <div class="border-4 border-black bg-yellow-100 p-4 mb-8">
+                <p class="font-mono font-bold">
+                    ⚠ Complete your KYC verification to apply for loans. Upload clear images of your documents.
+                </p>
+            </div>
+
+            <EditForm Model="@this" OnValidSubmit="HandleSubmit" FormName="KycForm" class="space-y-8">
+                @* PAN Card Section *@
+                <div class="border-4 border-black p-6">
+                    <div class="flex items-center gap-3 mb-6">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-credit-card size-8"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                        <h2 class="text-2xl font-black">PAN CARD</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label for="pan-number" class="text-lg font-black uppercase mb-2 block">
+                                PAN Number
+                            </label>
+                            <InputText
+                                id="pan-number"
+                                @bind-Value="PanNumber"
+                                class="flex w-full bg-background ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border-4 border-black rounded-none h-14 text-lg font-mono uppercase"
+                                placeholder="ABCDE1234F"
+                                maxlength="10"
+                                required />
+                        </div>
+
+                        <div>
+                            <label for="pan-upload" class="text-lg font-black uppercase mb-2 block">
+                                Upload PAN Card
+                            </label>
+                            <InputFile
+                                id="pan-upload"
+                                OnChange="HandlePanUpload"
+                                class="flex w-full bg-background ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border-4 border-black rounded-none h-14 font-mono pt-2 pl-2"
+                                accept="image/*,.pdf"
+                                required />
+                            @if (!string.IsNullOrEmpty(PanFileName))
+                            {
+                                <p class="mt-2 font-mono text-sm">Selected: @PanFileName</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                @* Aadhar Card Section *@
+                <div class="border-4 border-black p-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text size-8"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                        <h2 class="text-2xl font-black">AADHAR CARD</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label for="aadhar-number" class="text-lg font-black uppercase mb-2 block">
+                                Aadhar Number
+                            </label>
+                            <InputText
+                                id="aadhar-number"
+                                @bind-Value="AadharNumber"
+                                class="flex w-full bg-background ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border-4 border-black rounded-none h-14 text-lg font-mono"
+                                placeholder="1234 5678 9012"
+                                maxlength="12"
+                                required />
+                        </div>
+
+                        <div>
+                            <label for="aadhar-upload" class="text-lg font-black uppercase mb-2 block">
+                                Upload Aadhar Card
+                            </label>
+                            <InputFile
+                                id="aadhar-upload"
+                                OnChange="HandleAadharUpload"
+                                class="flex w-full bg-background ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border-4 border-black rounded-none h-14 font-mono pt-2 pl-2"
+                                accept="image/*,.pdf"
+                                required />
+                             @if (!string.IsNullOrEmpty(AadharFileName))
+                            {
+                                <p class="mt-2 font-mono text-sm">Selected: @AadharFileName</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="inline-flex items-center justify-center whitespace-nowrap ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 w-full h-14 text-xl font-black uppercase border-4 border-black rounded-none bg-black text-white hover:bg-white hover:text-black transition-colors">
+                    Submit KYC
+                </button>
+            </EditForm>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string PanNumber { get; set; } = "";
+    private string AadharNumber { get; set; } = "";
+    private string? PanFileName;
+    private string? AadharFileName;
+
+    private void HandlePanUpload(InputFileChangeEventArgs e)
+    {
+        PanFileName = e.File.Name;
+    }
+
+    private void HandleAadharUpload(InputFileChangeEventArgs e)
+    {
+        AadharFileName = e.File.Name;
+    }
+
+    private async Task HandleSubmit()
+    {
+        await JS.InvokeVoidAsync("alert", "KYC verification submitted successfully! You will be notified once verified.");
+        Nav.NavigateTo("/dashboard");
+    }
+}
